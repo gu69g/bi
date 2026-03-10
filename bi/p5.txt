@@ -1,0 +1,19 @@
+add<-c(10,15,20,25,30,35,40)
+sale<-c(40,50,60,70,85,95,110)
+Data<-data.frame(add,sale)
+print(Data)
+
+Regm<-lm(sale~add,data=Data)
+summary(Regm)
+
+plot(add,sale,main="linear reg: add vs sale",xlab="add cost",ylab="sale",pch=15)
+abline(Regm,col="blue")
+
+
+FutureP<-data.frame(add=c(70,80,90,60,50))
+predictsale<-predict(Regm,FutureP)
+Futurepd<-data.frame(FutureP,predictsale)
+Futurepd
+
+plot(Futurepd)
+abline(Regm,col="blue")

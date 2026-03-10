@@ -1,0 +1,37 @@
+select * from dbo.p8
+
+
+SELECT *
+INTO dbo.p8_new
+FROM dbo.p8;
+
+
+select * from dbo.p8_new
+
+insert into dbo.p8_new values('ancel',200,22);
+
+update dbo.p8_new set salary=20000 where age=22
+
+delete from dbo.p8_new where age=22;
+
+
+-----------------------------extra--------------------
+
+CREATE PROCEDURE etl_load_p8
+AS
+BEGIN
+
+INSERT INTO dbo.p8_new ( name, salary, age)
+SELECT
+   
+    UPPER(name),
+    salary * 100,
+    age
+FROM dbo.p8;
+
+END
+
+
+select * from dbo.p8_new;
+
+select * from dbo.p8;
